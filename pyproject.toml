@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prefixgen"
+description = "Constructive generation and structural exploration of parallel-prefix networks"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Sergei Alexeevich Romanov"},
+    {name = "Dmitrii Minenkov"},
+    {name = "Dmitrii Kaplun"},
+]
+dynamic = ["version"]
+dependencies = [
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+vis = ["matplotlib>=3.8"]
+test = ["pytest>=8"]
+dev = ["mypy", "ruff", "pytest>=8"]
+
+[project.scripts]
+prefixgen = "prefixgen.cli.main:main"
+
+[project.urls]
+Repository = "https://github.com/sarmnv/prefix-adder-generators"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["prefixgen", "prefixgen.*"]
+
+[tool.setuptools.dynamic]
+version = {attr = "prefixgen._version.__version__"}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+markers = ["slow: tests that need external simulators or EDA tools"]
+
+[tool.mypy]
+strict = true
+disallow_any_generics = false
+incremental = false
+python_version = "3.12"
+follow_imports = "silent"
+disallow_untyped_defs = false
+disallow_any_unimported = false
+disallow_subclassing_any = false
+warn_return_any = false
+warn_unused_ignores = false
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
