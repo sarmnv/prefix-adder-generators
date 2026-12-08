@@ -75,6 +75,30 @@ plot_structural_front(front, path="front.png")
 
 Each generated result has a stable SHA-256 digest in `result.cell_map.digest`. The digest identifies the matrix independently of the generator that produced it.
 
+## Generator parameters
+
+Pass a JSON object with one parameter object per selected generator:
+
+```bash
+prefixgen --n 16 --generators zimmermann \
+  --generator-kwargs '{"zimmermann":{"depth":10}}'
+```
+
+The same field is available in `RunConfig` as `generator_kwargs`. The supplied parameters are recorded in `summary.json`.
+
+## Loading saved results
+
+Load a previous run directly from its output directory:
+
+```python
+from prefixgen.serialization import load_front, load_records
+
+records = load_records("out/N16")
+front = load_front("out/N16")
+```
+
+Both functions also accept a direct path to `records.json` or `front.json`. Loading validates every matrix against its stored digest. The loaded results can be passed to `build_pareto_front` or the plotting functions. See `examples/load_results.py`.
+
 ## Visualisation
 
 The `prefixgen.plotting` module provides reusable functions for:

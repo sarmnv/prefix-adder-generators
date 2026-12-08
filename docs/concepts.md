@@ -27,8 +27,8 @@ The structural objective minimises `(cells, standard_depth)`. A point is dominat
 
 A pipeline run with `--output-dir DIR` writes:
 
-- `summary.json`: width, operation, mapper, generator names, total records, and front size;
+- `summary.json`: width, operation, mapper, generator names and parameters, total records, and front size;
 - `records.json`: one record per generated result, including parameters, matrix, digest, and structural metrics;
-- `front.json`: one record per non-dominated matrix.
+- `front.json`: one record per non-dominated matrix, including generator aliases.
 
-The JSON files contain actual matrix data. No external database or EDA installation is needed to load and analyse them.
+The JSON files contain actual matrix data. Use `prefixgen.serialization.load_records` or `load_front` to restore them as structural objects. Each stored digest is checked against the loaded matrix. No external database or EDA installation is needed.

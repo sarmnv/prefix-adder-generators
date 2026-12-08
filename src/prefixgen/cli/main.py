@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 from typing import Sequence
@@ -28,6 +29,12 @@ def _build_parser() -> argparse.ArgumentParser:
         type=str,
         default=None,
         help="comma-separated generator names or 'complete_front'",
+    )
+    parser.add_argument(
+        "--generator-kwargs",
+        type=str,
+        default=None,
+        help="JSON object mapping generator names to parameter objects",
     )
     parser.add_argument("--mapper", type=str, default="structural", help="mapper name")
     parser.add_argument("--op", type=str, default="adder", help="operation name")
@@ -145,6 +152,18 @@ def main(argv: Sequence[str] | None = None) -> int:
     if not generator_names:
         return _error("--generators must contain at least one name")
 
+    try:
+        generator_kwargs = json.loads(args.generator_kwargs) if args.generator_kwargs else {}
+    except json.JSONDecodeError as exc:
+        return _error(f"--generator-kwargs is not valid JSON: {exc.msg}")
+    if not isinstance(generator_kwargs, dict):
+        return _error("--generator-kwargs must be a JSON object")
+    for name, kwargs in generator_kwargs.items():
+        if name not in generator_names:
+            return _error(f"--generator-kwargs references unselected generator {name!r}")
+        if not isinstance(kwargs, dict):
+            return _error(f"parameters for generator {name!r} must be a JSON object")
+
     extra: dict[str, str] = {}
     for item in args.extra:
         if "=" not in item:
@@ -180,6 +199,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         with_cin=args.with_cin,
         with_cout=args.with_cout,
         verify=args.verify,
+        generator_kwargs=generator_kwargs,
         pdk=args.pdk,
         lib=args.lib,
         timeout=args.timeout,

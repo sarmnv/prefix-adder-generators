@@ -20,6 +20,7 @@ class RunConfig:
     with_cin: bool = False
     with_cout: bool = True
     verify: bool = False
+    generator_kwargs: dict[str, dict[str, Any]] = field(default_factory=dict)
     pdk: str | None = None
     lib: str | None = None
     timeout: float = 300.0

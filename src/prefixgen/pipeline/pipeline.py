@@ -49,7 +49,8 @@ class Pipeline:
 
         for name in self.config.generators:
             gen = get_generator(name)
-            for result in gen.generate(n):
+            generator_kwargs = self.config.generator_kwargs.get(name, {})
+            for result in gen.generate(n, **generator_kwargs):
                 cm = result.cell_map
                 mapping = mapper.map(cm, op, map_config)
                 record = self._make_record(result, mapping, n, op.name)
@@ -141,6 +142,7 @@ class Pipeline:
             "op": self.config.op,
             "mapper": summary["mapper"],
             "generators": summary["generators"],
+            "generator_kwargs": self.config.generator_kwargs,
             "front_size": len(summary["front"]),
             "total_records": len(summary["records"]),
         }
@@ -180,6 +182,7 @@ class Pipeline:
             "standard_depth": point.standard_depth,
             "cells": point.cells,
             "is_zero_deficient": point.is_zero_deficient,
+            "aliases": point.aliases,
         }
 
     def _cell_map_to_dict(self, cell_map: CellMap | None) -> dict[str, Any] | None:

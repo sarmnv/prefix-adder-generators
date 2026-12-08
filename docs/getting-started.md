@@ -20,7 +20,9 @@ prefixgen --n 16 \
   --plot out/N16/front.png
 ```
 
-The combined front contains non-dominated points in `(cells, standard_depth)` coordinates. The JSON files include all generated matrices, so the results can be analysed without rerunning the generators.
+The combined front contains non-dominated points in `(cells, standard_depth)` coordinates. The JSON files include all generated matrices, so the results can be analysed without rerunning the generators. Use `prefixgen.serialization.load_records` and `load_front` to load them again.
+
+Generator-specific parameters are supplied as JSON, for example `--generator-kwargs '{"zimmermann":{"depth":10}}'`.
 
 ## Choose a generator
 
