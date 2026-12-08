@@ -1,5 +1,7 @@
 # prefixgen
 
+[![CI](https://github.com/sarmnv/prefix-adder-generators/actions/workflows/ci.yml/badge.svg)](https://github.com/sarmnv/prefix-adder-generators/actions/workflows/ci.yml)
+
 Constructive generation and structural exploration of parallel-prefix networks and Pareto fronts.
 
 `prefixgen` represents a prefix network as a binary cascade matrix, generates topologies from classical and analytical families, computes structural metrics, builds Pareto fronts, and exports the results as JSON or Verilog. The structural workflow requires no EDA tools or technology libraries.
