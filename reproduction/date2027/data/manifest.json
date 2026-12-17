@@ -1,0 +1,114 @@
+{
+  "files": {
+    "bk_recipe.json.gz": {
+      "bytes": 67488,
+      "records": 197,
+      "sha256": "79a7fe3dae27e7495d1467ea3e196c74f85a60e6a154a96fbc708e1a8e048368",
+      "sources": [
+        {
+          "path": "experiments/bk_recipe/out_N4/records.json",
+          "sha256": "19c7127f0828eda4bbb3ab3afbe33716addd770502a2cef072d96b75b0319017"
+        },
+        {
+          "path": "experiments/bk_recipe/out_N8/records.json",
+          "sha256": "78949bfb3180e52e67e045abf875e67e43395d60a267b4a7e15dbbf6c3a434ff"
+        },
+        {
+          "path": "experiments/bk_recipe/out_N12/records.json",
+          "sha256": "136c37ab6b1ae8aff18323884fd350e945e9b5e5ba68293268914c0493de1036"
+        },
+        {
+          "path": "experiments/bk_recipe/out_N16/records.json",
+          "sha256": "ae4d695443bd2f1c235db931d22e4073fbedbe5bcc85fbccfba9afc16c68a059"
+        },
+        {
+          "path": "experiments/bk_recipe/out_N24/records.json",
+          "sha256": "59a71e74a175cbe71fd79ea6a49fbdd5adc1df4b8b0992c4e138b83d13daaa83"
+        },
+        {
+          "path": "experiments/bk_recipe/out_N32/records.json",
+          "sha256": "d9ecb2c026b66c255551338700edff7b68a992418c460ba931229093b4015e39"
+        },
+        {
+          "path": "experiments/bk_recipe/out_N48/records.json",
+          "sha256": "101d23a488129b870126aff06e711cf9e37de2799775ee3cbd45ea7fb5caf24d"
+        },
+        {
+          "path": "experiments/bk_recipe/out_N64/records.json",
+          "sha256": "c85b3fbfc58b304cabff0d824e08cd8337c0f804f2bc5267c37f70a722e96927"
+        },
+        {
+          "path": "experiments/bk_recipe/out_N96/records.json",
+          "sha256": "8d2896e5f96085078e0441efa00a76a8ae7446cd7f878ef1b6d0d889ce62a96c"
+        },
+        {
+          "path": "experiments/bk_recipe/out_N128/records.json",
+          "sha256": "e95081023369877530a51ee86d08abb8a74406d0152d69b064c7f3e1590bbd64"
+        },
+        {
+          "path": "experiments/bk_recipe/out_N160/records.json",
+          "sha256": "e0b6bacb6ba3db4efb151881babefed5f0f9db5a0595c8766dbdf83d7c212f93"
+        },
+        {
+          "path": "experiments/bk_recipe/out_N256/records.json",
+          "sha256": "08cb893e8470608d68f7671c4361de691292067d33bd7d584bf5e39e8df1e8a4"
+        }
+      ]
+    },
+    "constructive_N128.json.gz": {
+      "bytes": 511896,
+      "records": 3999,
+      "sha256": "9c1127c23e5e4ee69be11f19d614a70ab1a8dc1eb9077e71053bec457eaf2299",
+      "source": {
+        "path": "experiments/mapping_comparison/out_N128/records.json",
+        "sha256": "e05ccad8d96155ba7793536dc8c80c3c6f83768566344fdbd9f8491e4c02668a"
+      }
+    },
+    "constructive_N64.json.gz": {
+      "bytes": 627172,
+      "records": 1924,
+      "sha256": "2519367cfa05b7ebc129db27b83c4421f689afdc8f4ac183ffc144a586a6bb2c",
+      "source": {
+        "path": "experiments/mapping_comparison/out_N64/records.json",
+        "sha256": "dfbee0b73c89b0f2b3d3bf7018464dc6b21bfd0248d9708dd7c11c9805669500"
+      }
+    },
+    "front_N16.json.gz": {
+      "bytes": 2474194,
+      "records": 10333,
+      "sha256": "5fd054c92b086bd90e6622a92573098eaca0a8ea7019f9b383bc8b9ddfa55baf",
+      "source": {
+        "path": "experiments/front_comparison/data_N16.json",
+        "sha256": "2fafbcc3a3434f51a32c962ab47760ee91c5ac7b426907c59cf183cae75434a7"
+      }
+    },
+    "front_N24.json.gz": {
+      "bytes": 3285253,
+      "records": 13949,
+      "sha256": "dd0b415bce9f8383a0296f958752b98077a6e2c77fffb9da35706bd89c075ab1",
+      "source": {
+        "path": "experiments/front_comparison/data_N24.json",
+        "sha256": "e53340d19803e1439c27fae2e9b593e64016d59c4510163cc5347bca43c00f11"
+      }
+    },
+    "front_N32.json.gz": {
+      "bytes": 3623683,
+      "records": 20346,
+      "sha256": "888bad43424199466bc2ddd4d6d4dc1ef13e1b1ad460ee366a86f1772b400bef",
+      "source": {
+        "path": "experiments/front_comparison/data_N32.json",
+        "sha256": "e1de838d96af8ac84e86b442a3d39b5700c86b8e8a1e1fe572e40738d3b3117b"
+      }
+    },
+    "front_N48.json.gz": {
+      "bytes": 4492014,
+      "records": 23030,
+      "sha256": "7e2a403801fc7de0c977cc5d32eecf659f4fc8185928a27ea09e27a17df46efe",
+      "source": {
+        "path": "experiments/front_comparison/data_N48.json",
+        "sha256": "6e0f70d8d8b2b4c48f7984ddd0c2685f9f2a9f7684de09dcfd8428a9cb97d73e"
+      }
+    }
+  },
+  "schema_version": 1
+}

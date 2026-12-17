@@ -6,6 +6,14 @@ Constructive generation and structural exploration of parallel-prefix networks a
 
 `prefixgen` represents a prefix network as a binary cascade matrix, generates topologies from classical and analytical families, computes structural metrics, builds Pareto fronts, and exports the results as JSON or Verilog. The structural workflow requires no EDA tools or technology libraries.
 
+This is a self-contained library, not just an article reproduction package. Generation, structural-front construction, visualisation, and JSON and Verilog export can all be used independently of the paper.
+
+The constructive generators and their evaluation are described in:
+
+> Sergei Romanov, Dmitrii Minenkov, and Dmitrii Kaplun, “Constructive Generation of Technology-Mapped Area–Delay Pareto Fronts for Prefix Adders,” *DATE 2027*.
+
+The optional analysis-level reproduction for this article is provided in [reproduction/date2027](reproduction/date2027/README.md).
+
 ## Features
 
 - Classical topologies, including Brent–Kung, Sklansky, Kogge–Stone, Knowles, Ladner–Fischer, and Han–Carlson.
@@ -149,7 +157,9 @@ Tests that require external simulators or synthesis tools are marked `slow` or s
 
 ## Project scope
 
-This initial version focuses on structural generation and exploration. EDA-based technology mapping and the DATE 2027 reproduction archive are planned as optional components; they are not required for any command shown above.
+This initial version focuses on structural generation and exploration. EDA-based technology mapping is a planned optional component and is not required for any command shown above.
+
+The DATE 2027 analysis can be checked from canonical saved results using [reproduction/date2027](reproduction/date2027/README.md). No EDA tools are required for this analysis-level reproduction.
 
 ## License
 
